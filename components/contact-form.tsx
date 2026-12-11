@@ -88,7 +88,7 @@ export function ContactForm() {
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.6, ease }}
             role="status"
-            className="flex min-h-[32rem] flex-col justify-center rounded-[22px] border border-white/10 bg-ink-2 p-8 text-bone sm:p-12"
+            className="flex min-h-128 flex-col justify-center rounded-[22px] border border-white/10 bg-ink-2 p-8 text-bone sm:p-12"
           >
             <span className="grid size-14 place-items-center rounded-full bg-spark text-ink">
               <CircleCheck className="size-7" aria-hidden="true" />
@@ -174,7 +174,7 @@ export function ContactForm() {
             </div>
 
             {/* Honeypot */}
-            <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+            <div aria-hidden="true" className="absolute left-[-9999px] h-0 w-0 overflow-hidden">
               <label htmlFor="company">Company</label>
               <input id="company" name="company" type="text" tabIndex={-1} autoComplete="off" />
             </div>
@@ -185,7 +185,7 @@ export function ContactForm() {
                   type="checkbox"
                   name="consent"
                   onChange={() => revalidate("consent")}
-                  className="mt-1 size-4 shrink-0 accent-[#ffb21e]"
+                  className="mt-1 size-4 shrink-0 accent-spark"
                   aria-invalid={shown("consent") ? true : undefined}
                   aria-describedby={shown("consent") ? "consent-error" : undefined}
                 />

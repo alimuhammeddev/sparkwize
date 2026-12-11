@@ -19,7 +19,7 @@ export function Hero() {
   const imageScale = useTransform(scrollYProgress, [0, 1], [1.05, 1.15]);
 
   return (
-    <section ref={ref} className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-ink">
+    <section ref={ref} className="relative isolate flex min-h-svh flex-col overflow-hidden bg-ink">
       {/* Photography: Sparkwize's own hero image, parallaxed */}
       <motion.div style={{ y: imageY, scale: imageScale }} className="absolute inset-0 -z-20">
         <Image
@@ -36,7 +36,7 @@ export function Hero() {
         aria-hidden="true"
         className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgb(10_13_18/0.94)_0%,rgb(10_13_18/0.78)_45%,rgb(10_13_18/0.25)_100%)]"
       />
-      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-48 bg-gradient-to-t from-ink to-transparent" />
+      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-48 bg-linear-to-t from-ink to-transparent" />
 
       <div className="container-x flex flex-1 flex-col justify-center pb-28 pt-36 lg:pt-40">
         <div className="grid items-end gap-14 lg:grid-cols-12">
@@ -116,7 +116,7 @@ function ResponseDial() {
       initial={{ opacity: 0, y: 24 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 1, ease, delay: 0.9 }}
-      className="hidden rounded-3xl border border-white/12 bg-ink/85 p-6 lg:col-span-4 lg:block lg:justify-self-end xl:w-[22rem]"
+      className="hidden rounded-3xl border border-white/12 bg-ink/85 p-6 lg:col-span-4 lg:block lg:justify-self-end xl:w-88"
     >
       <div className="flex items-center justify-between">
         <p className="eyebrow text-mist">Average response</p>

@@ -76,7 +76,7 @@ export function ServicesIndex() {
 
       <div className="hidden lg:col-span-5 lg:block">
         <div className="sticky top-28">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-[20px] bg-ink-2">
+          <div className="relative aspect-4/5 overflow-hidden rounded-[20px] bg-ink-2">
             <AnimatePresence initial={false} mode="popLayout">
               <motion.div
                 key={current.slug}
@@ -103,7 +103,7 @@ export function ServicesIndex() {
                 </motion.div>
               </motion.div>
             </AnimatePresence>
-            <div className="absolute inset-x-0 bottom-0 flex items-end justify-between bg-gradient-to-t from-ink/90 to-transparent p-6 pt-24">
+            <div className="absolute inset-x-0 bottom-0 flex items-end justify-between bg-linear-to-t from-ink/90 to-transparent p-6 pt-24">
               <p className="font-display text-xl font-semibold tracking-tight">{current.title}</p>
               <p className="font-mono text-sm text-spark">
                 {String(active + 1).padStart(2, "0")} / {String(services.length).padStart(2, "0")}
@@ -146,7 +146,7 @@ function MobileCarousel() {
         ref={trackRef}
         onScroll={onScroll}
         aria-label="Our services"
-        className="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-5 px-5 pb-2 [scrollbar-width:none] sm:-mx-8 sm:scroll-px-8 sm:px-8 [&::-webkit-scrollbar]:hidden"
+        className="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-5 px-5 pb-2 scrollbar-none sm:-mx-8 sm:scroll-px-8 sm:px-8 [&::-webkit-scrollbar]:hidden"
       >
         {services.map((s, i) => {
           const Icon = s.icon;
@@ -156,7 +156,7 @@ function MobileCarousel() {
                 href={`/services/${s.slug}`}
                 className="group flex h-full flex-col overflow-hidden rounded-[22px] border border-white/10 bg-ink-2 active:border-spark/60"
               >
-                <span className="relative block aspect-[4/3] overflow-hidden">
+                <span className="relative block aspect-4/3 overflow-hidden">
                   <Image
                     src={s.image}
                     alt={s.imageAlt}
@@ -167,7 +167,7 @@ function MobileCarousel() {
                   />
                   <span
                     aria-hidden="true"
-                    className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-ink-2 to-transparent"
+                    className="absolute inset-x-0 bottom-0 h-1/2 bg-linear-to-t from-ink-2 to-transparent"
                   />
                   <span className="absolute left-4 top-4 rounded-full bg-ink/85 px-3 py-1 font-mono text-xs text-bone">
                     {String(i + 1).padStart(2, "0")} / {String(services.length).padStart(2, "0")}
@@ -197,7 +197,7 @@ function MobileCarousel() {
       <div className="mt-6 flex items-center gap-4">
         <div className="relative h-px flex-1 bg-white/15" aria-hidden="true">
           <motion.span
-            className="absolute inset-y-0 left-0 -top-px h-[3px] rounded-full bg-spark"
+            className="absolute inset-y-0 left-0 -top-px h-0.75 rounded-full bg-spark"
             animate={{ width: `${((index + 1) / services.length) * 100}%` }}
             transition={{ duration: 0.5, ease }}
           />
@@ -213,7 +213,7 @@ function MobileCarousel() {
             aria-label="Previous service"
             className="grid size-10 place-items-center rounded-full border border-white/15 transition-colors active:bg-white/10 disabled:opacity-30"
           >
-            <ArrowUpRight className="size-4 -rotate-[135deg]" aria-hidden="true" />
+            <ArrowUpRight className="size-4 rotate-[-135deg]" aria-hidden="true" />
           </button>
           <button
             type="button"
