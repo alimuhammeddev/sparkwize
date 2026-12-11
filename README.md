@@ -1,36 +1,30 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sparkwize website
 
-## Getting Started
-
-First, run the development server:
+Marketing site for Sparkwize, a 24/7 emergency electrician serving Oxford and surrounding areas.
+Built with Next.js (App Router, Cache Components), TypeScript, Tailwind CSS v4, Framer Motion and Lucide.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
+pnpm dev     # http://localhost:3000
+pnpm build && pnpm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Where things live
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Path | Purpose |
+| --- | --- |
+| `lib/site.ts` | Business details, commitments, testimonials (single source of truth) |
+| `lib/services.ts` | The six services: summaries, detail-page content, images, SEO |
+| `lib/faqs.ts` | FAQ content (also emitted as FAQPage structured data) |
+| `app/api/enquiry/route.ts` | Contact-form endpoint (server-side validation, honeypot, webhook delivery) |
+| `public/images/` | Photography (hero image from the original site, others stock) |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Content rules
 
-## Learn More
+All business information comes from the original sparkwize.co.uk. Do not add accreditations,
+addresses, statistics or reviews the business has not published.
 
-To learn more about Next.js, take a look at the following resources:
+## Contact form
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Set `ENQUIRY_WEBHOOK_URL` (see `.env.example`) so enquiries are delivered. Without it, production
+tells visitors to call or WhatsApp rather than pretending the message was sent.
