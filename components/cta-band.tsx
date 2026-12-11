@@ -40,11 +40,11 @@ export function CtaBand({
               </h2>
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink/75">{body}</p>
             </Reveal>
-            <Reveal delay={0.1} className="flex flex-col gap-3 lg:col-span-4 lg:items-end">
+            <Reveal delay={0.1} className="grid w-full gap-3 sm:w-max lg:col-span-4 lg:justify-self-end">
               <ButtonLink
                 href={site.phone.href}
                 variant="ink"
-                className="w-full !py-5 text-lg sm:w-auto"
+                className="w-full py-5! text-lg"
                 icon={<Phone className="size-5" aria-hidden="true" />}
               >
                 {site.phone.display}
@@ -52,7 +52,7 @@ export function CtaBand({
               <ButtonLink
                 href={site.whatsapp.href}
                 variant="ghost-light"
-                className="w-full sm:w-auto"
+                className="w-full"
                 icon={<MessageCircle className="size-4" aria-hidden="true" />}
               >
                 Message us on WhatsApp
